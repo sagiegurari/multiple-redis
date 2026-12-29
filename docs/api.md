@@ -35,6 +35,7 @@
     * [.connected](#MultiRedisClient.connected) : <code>Boolean</code>
     * [.allConnected](#MultiRedisClient.allConnected) : <code>Boolean</code>
     * [.server_info](#MultiRedisClient.server_info) : <code>Object</code>
+    * [#multi()](#MultiRedisClient+multi) ⇒ <code>Object</code>
     * _static_
         * [.createClient(clients, [options])](#MultiRedisClient.createClient) ⇒ [<code>MultiRedisClient</code>](#MultiRedisClient)
         * [.createClient(connectionInfo, [options])](#MultiRedisClient.createClient) ⇒ [<code>MultiRedisClient</code>](#MultiRedisClient)
@@ -73,6 +74,13 @@ True when all internal redis clients are connected.
 After the ready probe completes, the results from the INFO command are saved in this attribute.
 
 **Access**: public  
+<a name="MultiRedisClient+multi"></a>
+
+### MultiRedisClient#multi() ⇒ <code>Object</code>
+Creates a transaction proxy for all internal redis clients.
+
+**Returns**: <code>Object</code> - The transaction proxy
+**Access**: public
 <a name="MultiRedisClient.createClient"></a>
 
 ### MultiRedisClient.createClient(clients, [options]) ⇒ [<code>MultiRedisClient</code>](#MultiRedisClient)

@@ -33,7 +33,7 @@ describe('Integration Tests', function () {
         forceNoMock: true
     };
     if (authPass) {
-        options.auth_pass = authPass;
+        options.password = authPass;
     }
 
     let redisPorts = process.env.MULTIPLE_REDIS_TEST_INTEGRATION_PORTS;
@@ -55,6 +55,9 @@ describe('Integration Tests', function () {
                     port: redis2Port
                 }
             ], options);
+            redisClient.on('error', function ignoreRedisError() {
+                return undefined;
+            });
 
             redisClient.once('connect', function () {
                 setTimeout(function () {
@@ -71,9 +74,19 @@ describe('Integration Tests', function () {
                                 assert.isNull(readError);
                                 assert.equal(output, 'test value');
 
-                                redisClient.quit();
+                                const multiKey = key + ':multi';
+                                redisClient.multi()
+                                    .set(multiKey, 'transaction value', 'EX', 60)
+                                    .get(multiKey)
+                                    .zadd(multiKey + ':scores', 1, 'member')
+                                    .exec(function onMultiComplete(multiError, multiOutput) {
+                                        assert.isNull(multiError);
+                                        assert.deepEqual(multiOutput, ['OK', 'transaction value', 1]);
 
-                                done();
+                                        redisClient.quit();
+
+                                        done();
+                                    });
                             });
                         });
                     });
@@ -86,9 +99,18 @@ describe('Integration Tests', function () {
         it('pub/sub - redis killed', function (done) {
             this.timeout(90000);
 
-            const publisher = redis.createClient(redisPorts[0], 'localhost', options);
+            const publisherOptions = Object.assign({}, options, {
+                socket: {
+                    host: 'localhost',
+                    port: parseInt(redisPorts[0], 10)
+                }
+            });
+            const publisher = redis.createClient(publisherOptions);
 
             publisher.on('error', function () {
+                return undefined;
+            });
+            publisher.connect().catch(function ignoreConnectionError() {
                 return undefined;
             });
 
