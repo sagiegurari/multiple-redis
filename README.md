@@ -136,7 +136,7 @@ In order to use this library, just run the following npm install command:
 npm install --save multiple-redis
 ```
 
-Node.js `^20.19.0 || ^22.13.0 || >=24` is required. CI tests Node 22 and 24.
+Node.js `^20.19.0 || ^22.13.0 || >=24` is required. CI tests Node 20, 22, and 24; Stylelint 18 runs on Node 22 and 24.
 
 <a name="limitations"></a>
 ## Limitations
