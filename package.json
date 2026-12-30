@@ -70,10 +70,10 @@
       "serialize-javascript": "^7.1.7"
     },
     "file-entry-cache": {
-      "flat-cache": "6.1.10"
+      "flat-cache": "^6.1.25"
     },
     "js-beautify": {
-      "nopt": "9.0.0"
+      "nopt": "^10.0.1"
     }
   }
 }
