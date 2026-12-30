@@ -116,7 +116,7 @@ multiClient.multi()
   .exec(callback);
 ```
 
-Each Redis instance executes its own transaction; this does not provide atomicity across instances.
+`exec` also returns a Promise. Each Redis instance executes its own transaction; this does not provide atomicity across instances. As with other write commands, one successful instance produces a successful result; an error is returned if every instance fails.
 
 <a name="debug"></a>
 ## Debug
@@ -134,7 +134,7 @@ In order to use this library, just run the following npm install command:
 npm install --save multiple-redis
 ```
 
-Node.js 20.19 or newer is required.
+Node.js `^20.19.0 || ^22.13.0 || >=24` is required. ESLint 10 used by the build requires these minimum versions; CI tests Node 20, 22, and 24.
 
 <a name="limitations"></a>
 ## Limitations

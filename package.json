@@ -8,15 +8,15 @@
   },
   "license": "Apache-2.0",
   "engines": {
-    "node": ">=20.19.0"
+    "node": "^20.19.0 || ^22.13.0 || >=24"
   },
-  "homepage": "http://github.com/sagiegurari/multiple-redis",
+  "homepage": "https://github.com/sagiegurari/multiple-redis#readme",
   "repository": {
     "type": "git",
-    "url": "http://github.com/sagiegurari/multiple-redis.git"
+    "url": "https://github.com/sagiegurari/multiple-redis.git"
   },
   "bugs": {
-    "url": "http://github.com/sagiegurari/multiple-redis/issues"
+    "url": "https://github.com/sagiegurari/multiple-redis/issues"
   },
   "keywords": [
     "redis",
@@ -38,11 +38,11 @@
     "coverage": "nyc --reporter=html --reporter=text --reporter=lcovonly --check-coverage=true mocha --exit ./test/spec/**/*.js",
     "docs": "jsdoc2md lib/**/*.js > ./docs/api.md",
     "test": "npm run clean && npm run format && npm run lint && npm run docs && npm run coverage",
-    "postpublish": "git fetch && git pull"
+    "prepublishOnly": "npm run lint && npm test"
   },
   "dependencies": {
     "async": "^3.2.6",
-    "event-emitter-enhancer": "^2.0.0",
+    "event-emitter-enhancer": "^2.0.0 || ^3.0.0",
     "redis": "^4.7.1",
     "redis-commands": "^1.7.0"
   },
@@ -57,5 +57,23 @@
     "nyc": "^18.0.0",
     "stylelint": "^17.16.0",
     "stylelint-config-standard": "^40.0.0"
+  },
+  "files": [
+    "index.js",
+    "lib/"
+  ],
+  "overrides": {
+    "glob": "^15.0.20",
+    "minimatch": "^11.0.31",
+    "mocha": {
+      "diff": "^8.0.3",
+      "serialize-javascript": "^7.1.7"
+    },
+    "file-entry-cache": {
+      "flat-cache": "6.1.10"
+    },
+    "js-beautify": {
+      "nopt": "9.0.0"
+    }
   }
 }

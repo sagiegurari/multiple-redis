@@ -1,0 +1,53 @@
+name: Publish
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    services:
+      redis1:
+        image: redis:7
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis2:
+        image: redis:7
+        ports:
+          - 6380:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      NPM_CONFIG_REGISTRY: https://registry.npmjs.org
+      MULTIPLE_REDIS_TEST_INTEGRATION_HOST1: 127.0.0.1
+      MULTIPLE_REDIS_TEST_INTEGRATION_PORT1: 6379
+      MULTIPLE_REDIS_TEST_INTEGRATION_HOST2: 127.0.0.1
+      MULTIPLE_REDIS_TEST_INTEGRATION_PORT2: 6380
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22.x'
+          cache: npm
+      - run: npm install --global npm@11.19.1
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm publish --provenance --access public
