@@ -43,7 +43,7 @@
   "dependencies": {
     "async": "^3.2.6",
     "event-emitter-enhancer": "^2.0.0 || ^3.0.0",
-    "redis": "^4.7.1",
+    "redis": "^6.4.0",
     "redis-commands": "^1.7.0"
   },
   "devDependencies": {
