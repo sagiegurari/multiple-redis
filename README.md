@@ -134,7 +134,7 @@ In order to use this library, just run the following npm install command:
 npm install --save multiple-redis
 ```
 
-Node.js `^20.19.0 || ^22.13.0 || >=24` is required. ESLint 10 used by the build requires these minimum versions; CI tests Node 20, 22, and 24.
+Node.js `^20.19.0 || ^22.13.0 || >=24` is required. CI tests Node 22 and 24.
 
 <a name="limitations"></a>
 ## Limitations
@@ -152,6 +152,7 @@ See [contributing guide](.github/CONTRIBUTING.md)
 
 | Date        | Version | Description |
 | ----------- | ------- | ----------- |
+| 2026-12-30  | v4.0.0  | Breaking: upgrade Redis to ^6.4.0 and update development dependencies. |
 | 2020-05-12  | v2.0.0  | Migrate to github actions and upgrade minimal node version |
 | 2020-02-10  | v1.3.0  | Upgrade to redis 3 |
 | 2019-06-24  | v1.2.1  | Added 'forceParallel' option to issue GET in parallel #5 |
