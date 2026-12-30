@@ -107,6 +107,8 @@ multiClient.once('all-ready', function onReady() {
 
 The rest of the API is the same as defined in the redis node library: [node redis](https://github.com/NodeRedis/node_redis#api)
 <br>
+Redis v5 and v6 use promises instead of client callbacks. `multiple-redis` supports Promise-returning commands and transactions, while retaining callback support for commands and transaction execution.
+
 Transactions can be sent to each Redis instance using the same `multi()` API:
 
 ```js
