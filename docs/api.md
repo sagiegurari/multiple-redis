@@ -35,6 +35,9 @@
     * [.connected](#MultiRedisClient.connected) : <code>Boolean</code>
     * [.allConnected](#MultiRedisClient.allConnected) : <code>Boolean</code>
     * [.server_info](#MultiRedisClient.server_info) : <code>Object</code>
+    * [#connect()](#MultiRedisClient+connect) ⇒ [<code>Promise.&lt;MultiRedisClient&gt;</code>](#MultiRedisClient)
+    * [#close()](#MultiRedisClient+close) ⇒ <code>Promise.&lt;void&gt;</code>
+    * [#destroy()](#MultiRedisClient+destroy)
     * [#multi()](#MultiRedisClient+multi) ⇒ <code>Object</code>
     * _static_
         * [.createClient(clients, [options])](#MultiRedisClient.createClient) ⇒ [<code>MultiRedisClient</code>](#MultiRedisClient)
@@ -72,6 +75,26 @@ True when all internal redis clients are connected.
 
 ### MultiRedisClient.server\_info : <code>Object</code>
 After the ready probe completes, the results from the INFO command are saved in this attribute.
+
+**Access**: public  
+<a name="MultiRedisClient+connect"></a>
+
+### MultiRedisClient#connect() ⇒ [<code>Promise.&lt;MultiRedisClient&gt;</code>](#MultiRedisClient)
+Connects all clients that are not already open.
+
+**Returns**: [<code>Promise.&lt;MultiRedisClient&gt;</code>](#MultiRedisClient) - The connected multi client  
+**Access**: public  
+<a name="MultiRedisClient+close"></a>
+
+### MultiRedisClient#close() ⇒ <code>Promise.&lt;void&gt;</code>
+Gracefully closes all clients.
+
+**Returns**: <code>Promise.&lt;void&gt;</code> - A promise that resolves when all clients are closed  
+**Access**: public  
+<a name="MultiRedisClient+destroy"></a>
+
+### MultiRedisClient#destroy()
+Immediately destroys all clients.
 
 **Access**: public  
 <a name="MultiRedisClient+multi"></a>

@@ -107,6 +107,8 @@ multiClient.once('all-ready', function onReady() {
 
 The rest of the API is the same as defined in the redis node library: [node redis](https://github.com/NodeRedis/node_redis#api)
 <br>
+Redis v5 and v6 use promises instead of client callbacks. `multiple-redis` supports Promise-returning commands and transactions, while retaining callback support for commands and transaction execution.
+
 Transactions can be sent to each Redis instance using the same `multi()` API:
 
 ```js
@@ -134,7 +136,7 @@ In order to use this library, just run the following npm install command:
 npm install --save multiple-redis
 ```
 
-Node.js `^20.19.0 || ^22.13.0 || >=24` is required. ESLint 10 used by the build requires these minimum versions; CI tests Node 20, 22, and 24.
+Node.js `^20.19.0 || ^22.13.0 || >=24` is required. CI tests Node 20, 22, and 24; Stylelint 18 runs on Node 22 and 24.
 
 <a name="limitations"></a>
 ## Limitations
@@ -152,6 +154,7 @@ See [contributing guide](.github/CONTRIBUTING.md)
 
 | Date        | Version | Description |
 | ----------- | ------- | ----------- |
+| 2026-12-30  | v4.0.0  | Breaking: upgrade Redis to ^6.4.0 and update development dependencies. |
 | 2020-05-12  | v2.0.0  | Migrate to github actions and upgrade minimal node version |
 | 2020-02-10  | v1.3.0  | Upgrade to redis 3 |
 | 2019-06-24  | v1.2.1  | Added 'forceParallel' option to issue GET in parallel #5 |

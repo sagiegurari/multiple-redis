@@ -203,7 +203,7 @@ describe('MultipleRedis', function () {
             });
         });
 
-        it('maps db options to Redis v4 and preserves database overrides', function (done) {
+        it('maps legacy database options and preserves database overrides', function (done) {
             const clientOptions = {};
             const validateCreate = function validateCreate(redisClient, port, host, options) {
                 if ((host === 'legacyDb') || (host === 'explicitDb')) {
@@ -334,7 +334,7 @@ describe('MultipleRedis', function () {
             });
         });
 
-        it('preserves the Redis v4 offline queue option', function (done) {
+        it('preserves the legacy offline queue option', function (done) {
             const validateCreate = function validateCreate(redisClient, port, host, options) {
                 assert.isFalse(options.disableOfflineQueue);
                 emitter.removeListener('create', validateCreate);
@@ -464,6 +464,44 @@ describe('MultipleRedis', function () {
     });
 
     describe('connect', function () {
+        it('connects clients that are not already open', async function () {
+            let firstConnected = 0;
+            let secondConnected = 0;
+            const client1 = new EventEmitter();
+            client1.isOpen = false;
+            client1.connect = function connect() {
+                firstConnected++;
+                return Promise.resolve();
+            };
+            const client2 = new EventEmitter();
+            client2.isOpen = true;
+            client2.connect = function connect() {
+                secondConnected++;
+                return Promise.resolve();
+            };
+            const client = MultipleRedis.createClient([client1, client2]);
+
+            assert.strictEqual(await client.connect(), client);
+            assert.equal(firstConnected, 1);
+            assert.equal(secondConnected, 0);
+        });
+
+        it('destroys all clients', function () {
+            let destroyed = 0;
+            const client1 = new EventEmitter();
+            client1.destroy = function destroy() {
+                destroyed++;
+            };
+            const client2 = new EventEmitter();
+            client2.destroy = function destroy() {
+                destroyed++;
+            };
+            const client = MultipleRedis.createClient([client1, client2]);
+
+            client.destroy();
+            assert.equal(destroyed, 2);
+        });
+
         it('connect existing clients', function () {
             const client1 = new EventEmitter();
             client1.connected = false;
@@ -2187,7 +2225,7 @@ describe('MultipleRedis', function () {
             });
         });
 
-        it('uses raw commands on redis v4 clients without invoking getters', function (done) {
+        it('uses raw commands on legacy clients without invoking getters', function (done) {
             const redisClient = baseCreate.call(redis, {});
             redisClient.sendCommand = function sendCommand(args) {
                 assert.deepEqual(args, ['HGETALL', 'my key']);
