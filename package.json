@@ -56,7 +56,7 @@
     "mocha": "^11.8.2",
     "nyc": "^18.0.0",
     "stylelint": "^17.16.0",
-    "stylelint-config-standard": "^40.0.0"
+    "stylelint-config-standard": "^41.1.0"
   },
   "files": [
     "index.js",
