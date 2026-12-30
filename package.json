@@ -7,13 +7,16 @@
     "email": "sagiegurari@gmail.com"
   },
   "license": "Apache-2.0",
-  "homepage": "http://github.com/sagiegurari/multiple-redis",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "homepage": "https://github.com/sagiegurari/multiple-redis#readme",
   "repository": {
     "type": "git",
-    "url": "http://github.com/sagiegurari/multiple-redis.git"
+    "url": "https://github.com/sagiegurari/multiple-redis.git"
   },
   "bugs": {
-    "url": "http://github.com/sagiegurari/multiple-redis/issues"
+    "url": "https://github.com/sagiegurari/multiple-redis/issues"
   },
   "keywords": [
     "redis",
@@ -34,24 +37,43 @@
     "jstest": "mocha --exit ./test/spec/**/*.js",
     "coverage": "nyc --reporter=html --reporter=text --reporter=lcovonly --check-coverage=true mocha --exit ./test/spec/**/*.js",
     "docs": "jsdoc2md lib/**/*.js > ./docs/api.md",
-    "test": "npm run clean && npm run format && npm run lint && npm run docs && npm run coverage",
-    "postpublish": "git fetch && git pull"
+    "test": "npm run lint && npm run coverage",
+    "prepublishOnly": "npm test"
   },
   "dependencies": {
-    "async": "^3",
-    "debuglog": "^1",
-    "event-emitter-enhancer": "latest",
-    "redis": "^4",
-    "redis-commands": "^1"
+    "async": "^3.2.6",
+    "event-emitter-enhancer": "^2.0.0 || ^3.0.0",
+    "redis": "^4.7.1",
+    "redis-commands": "^1.7.0"
   },
   "devDependencies": {
-    "chai": "^4",
-    "eslint": "^8",
-    "js-beautify": "^1",
-    "jsdoc-to-markdown": "^8",
-    "mocha": "^10",
-    "nyc": "^15",
-    "stylelint": "^13",
-    "stylelint-config-standard": "^22"
+    "@eslint/js": "^10.0.1",
+    "chai": "^4.5.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "js-beautify": "^2.0.3",
+    "jsdoc-to-markdown": "^9.1.3",
+    "mocha": "^11.8.2",
+    "nyc": "^18.0.0",
+    "stylelint": "^17.16.0",
+    "stylelint-config-standard": "^40.0.0"
+  },
+  "files": [
+    "index.js",
+    "lib/"
+  ],
+  "overrides": {
+    "glob": "^15.0.20",
+    "minimatch": "^11.0.31",
+    "mocha": {
+      "diff": "^8.0.3",
+      "serialize-javascript": "^7.1.7"
+    },
+    "file-entry-cache": {
+      "flat-cache": "6.1.10"
+    },
+    "js-beautify": {
+      "nopt": "9.0.0"
+    }
   }
 }

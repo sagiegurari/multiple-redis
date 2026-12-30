@@ -81,6 +81,9 @@ multiClient.once('all-ready', function onReady() {
   //run any command on the multi client instead of the original clients
   multiClient.set('string key', 'string val', callback);
 });
+
+client1.connect();
+client2.connect();
 ```
 
 Or
@@ -104,6 +107,17 @@ multiClient.once('all-ready', function onReady() {
 
 The rest of the API is the same as defined in the redis node library: [node redis](https://github.com/NodeRedis/node_redis#api)
 <br>
+Transactions can be sent to each Redis instance using the same `multi()` API:
+
+```js
+multiClient.multi()
+  .set('string key', 'string val')
+  .expire('string key', 60)
+  .exec(callback);
+```
+
+`exec` also returns a Promise. Each Redis instance executes its own transaction; this does not provide atomicity across instances. As with other write commands, one successful instance produces a successful result; an error is returned if every instance fails.
+
 <a name="debug"></a>
 ## Debug
 In order to turn on debug messages, use the standard nodejs NODE_DEBUG environment variable.
@@ -120,10 +134,12 @@ In order to use this library, just run the following npm install command:
 npm install --save multiple-redis
 ```
 
+Node.js `^20.19.0 || ^22.13.0 || >=24` is required. ESLint 10 used by the build requires these minimum versions; CI tests Node 20, 22, and 24.
+
 <a name="limitations"></a>
 ## Limitations
 Not all of the original redis client attributes are available (for example: redis.debug_mode).<br>
-Also Multi is currently not supported.
+Transactions run independently on each Redis instance and are not globally atomic.
 
 ## API Documentation
 See full docs at: [API Docs](docs/api.md)

@@ -33,12 +33,77 @@ describe('Integration Tests', function () {
         forceNoMock: true
     };
     if (authPass) {
-        options.auth_pass = authPass;
+        options.password = authPass;
     }
 
     let redisPorts = process.env.MULTIPLE_REDIS_TEST_INTEGRATION_PORTS;
     if (redisPorts) {
         redisPorts = redisPorts.split(',');
+    }
+
+    if (process.env.CI && (!redis1Host || !redis2Host || !process.env.MULTIPLE_REDIS_TEST_INTEGRATION_PORT1 || !process.env.MULTIPLE_REDIS_TEST_INTEGRATION_PORT2)) {
+        throw new Error('Redis integration endpoints must be configured in CI');
+    }
+
+    if (redis1Host && redis1Port && redis2Host && redis2Port) {
+        it('executes transactions on both Redis instances', async function () {
+            this.timeout(10000);
+            const client = MultipleRedis.createClient([
+                {
+                    host: redis1Host,
+                    port: redis1Port
+                },
+                {
+                    host: redis2Host,
+                    port: redis2Port
+                }
+            ], options);
+            client.on('error', function ignoreRedisError() {
+                return undefined;
+            });
+
+            try {
+                await new Promise(function waitForReady(resolve) {
+                    client.once('all-ready', resolve);
+                });
+                assert.equal(client.clients.length, 2);
+                const key = 'TESTKEY:transaction';
+                let callbackOutput;
+                const output = await client.multi()
+                    .set(key, 'value')
+                    .expire(key, 60)
+                    .exec(function onExec(error, value) {
+                        assert.isNull(error);
+                        callbackOutput = value;
+                    });
+                assert.deepEqual(output, ['OK', 1]);
+                assert.deepEqual(callbackOutput, output);
+
+                const values = await Promise.all(client.clients.map(function readValue(redisClient) {
+                    return redisClient.get(key);
+                }));
+                assert.deepEqual(values, ['value', 'value']);
+                const ttls = await Promise.all(client.clients.map(function readTtl(redisClient) {
+                    return redisClient.ttl(key);
+                }));
+                ttls.forEach(function validateTtl(ttl) {
+                    assert.isAbove(ttl, 0);
+                });
+
+                let transactionError;
+                try {
+                    await client.multi().incr(key).exec();
+                } catch (error) {
+                    transactionError = error;
+                }
+                assert.instanceOf(transactionError, Error);
+                assert.match(transactionError.message, /error/i);
+            } finally {
+                await Promise.all(client.clients.map(function closeClient(redisClient) {
+                    return redisClient.quit();
+                }));
+            }
+        });
     }
 
     if (redis1Host && redis1Port && redis2Host && redis2Port) {
@@ -55,12 +120,15 @@ describe('Integration Tests', function () {
                     port: redis2Port
                 }
             ], options);
+            redisClient.on('error', function ignoreRedisError() {
+                return undefined;
+            });
 
             redisClient.once('connect', function () {
                 setTimeout(function () {
                     assert.isTrue(redisClient.connected);
 
-                    const key = 'TESTKEY:TEST1';
+                    const key = 'TESTKEY:TEST1:' + process.pid + ':' + Date.now();
                     redisClient.set(key, 'test value', function onWrite(writeError) {
                         assert.isNull(writeError);
 
@@ -71,9 +139,19 @@ describe('Integration Tests', function () {
                                 assert.isNull(readError);
                                 assert.equal(output, 'test value');
 
-                                redisClient.quit();
+                                const multiKey = key + ':multi';
+                                redisClient.multi()
+                                    .set(multiKey, 'transaction value', 'EX', 60)
+                                    .get(multiKey)
+                                    .zadd(multiKey + ':scores', 1, 'member')
+                                    .exec(function onMultiComplete(multiError, multiOutput) {
+                                        assert.isNull(multiError);
+                                        assert.deepEqual(multiOutput, ['OK', 'transaction value', 1]);
 
-                                done();
+                                        redisClient.quit();
+
+                                        done();
+                                    });
                             });
                         });
                     });
@@ -86,9 +164,18 @@ describe('Integration Tests', function () {
         it('pub/sub - redis killed', function (done) {
             this.timeout(90000);
 
-            const publisher = redis.createClient(redisPorts[0], 'localhost', options);
+            const publisherOptions = Object.assign({}, options, {
+                socket: {
+                    host: 'localhost',
+                    port: parseInt(redisPorts[0], 10)
+                }
+            });
+            const publisher = redis.createClient(publisherOptions);
 
             publisher.on('error', function () {
+                return undefined;
+            });
+            publisher.connect().catch(function ignoreConnectionError() {
                 return undefined;
             });
 
