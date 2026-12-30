@@ -79,8 +79,8 @@ After the ready probe completes, the results from the INFO command are saved in 
 ### MultiRedisClient#multi() ⇒ <code>Object</code>
 Creates a transaction proxy for all internal redis clients.
 
-**Returns**: <code>Object</code> - The transaction proxy
-**Access**: public
+**Returns**: <code>Object</code> - The transaction proxy  
+**Access**: public  
 <a name="MultiRedisClient.createClient"></a>
 
 ### MultiRedisClient.createClient(clients, [options]) ⇒ [<code>MultiRedisClient</code>](#MultiRedisClient)

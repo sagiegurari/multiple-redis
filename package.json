@@ -37,8 +37,8 @@
     "jstest": "mocha --exit ./test/spec/**/*.js",
     "coverage": "nyc --reporter=html --reporter=text --reporter=lcovonly --check-coverage=true mocha --exit ./test/spec/**/*.js",
     "docs": "jsdoc2md lib/**/*.js > ./docs/api.md",
-    "test": "npm run clean && npm run format && npm run lint && npm run docs && npm run coverage",
-    "prepublishOnly": "npm run lint && npm test"
+    "test": "npm run lint && npm run coverage",
+    "prepublishOnly": "npm test"
   },
   "dependencies": {
     "async": "^3.2.6",

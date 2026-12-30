@@ -47,4 +47,13 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: npm
       - run: npm ci
+      - name: Check generated API documentation
+        run: |
+          ./node_modules/.bin/jsdoc2md lib/**/*.js > "$RUNNER_TEMP/api.md"
+          diff -u docs/api.md "$RUNNER_TEMP/api.md"
       - run: npm test
+      - name: Coveralls
+        if: github.event_name == 'push' && matrix.node-version == '22.x'
+        uses: coverallsapp/github-action@v2.3.8
+        with:
+          file: ./coverage/lcov.info
