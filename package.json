@@ -1,6 +1,6 @@
 {
   "name": "multiple-redis",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "description": "Run redis commands against multiple redis instances.",
   "author": {
     "name": "Sagie Gur-Ari",
@@ -8,7 +8,7 @@
   },
   "license": "Apache-2.0",
   "engines": {
-    "node": "^20.19.0 || ^22.13.0 || >=24"
+    "node": ">=22"
   },
   "homepage": "https://github.com/sagiegurari/multiple-redis#readme",
   "repository": {
@@ -42,7 +42,7 @@
   },
   "dependencies": {
     "async": "^3.2.6",
-    "event-emitter-enhancer": "^3.0.0",
+    "event-emitter-enhancer": "^4.0.0",
     "redis": "^6.4.0",
     "redis-commands": "^1.7.0"
   },

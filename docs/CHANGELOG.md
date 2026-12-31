@@ -1,5 +1,6 @@
 | Date        | Version | Description |
 | ----------- | ------- | ----------- |
+| 2026-12-31  | v5.0.0  | Require Node.js >=22, CI on Node LTS and latest, upgrade development dependencies |
 | 2026-12-30  | v4.0.0  | Breaking: upgrade Redis to ^6.4.0 and update development dependencies. |
 | 2026-12-30  | v3.0.0  | Breaking: require Node.js ^20.19.0, ^22.13.0, or >=24; update dependency ranges including Redis ^4.7.1 and event-emitter-enhancer ^2.0.0 or ^3.0.0. Add MULTI transactions per Redis instance (not atomic across instances), fixing #3. |
 | 2020-05-12  | v2.0.0  | Migrate to github actions and upgrade minimal node version |
